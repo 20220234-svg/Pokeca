@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ポケカ 1人回し（山札サーチ付き）</title>
+<style>
+  :root{--gap:10px;--bg:#0f172a;--panel:#111827;--muted:#9ca3af;--card:#1f2937;}
+  *{box-sizing:border-box} body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system; background:var(--bg); color:#e5e7eb}
+  header{padding:16px 20px;border-bottom:1px solid #1f2937;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0}
+  .wrap{display:grid;grid-template-columns:320px 1fr 360px;gap:var(--gap);padding:var(--gap)}
+  .panel{background:var(--panel);border:1px solid #1f2937;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+  .panel h2{margin:0 0 4px 0;font-size:15px;color:#fff}
+  textarea{width:100%;height:200px;background:#0b1220;color:#e5e7eb;border:1px solid #1f2937;border-radius:10px;padding:10px;font-family:ui-monospace, SFMono-Regular, Menlo, monospace}
+  input,select,button{background:#0b1220;color:#e5e7eb;border:1px solid #1f2937;border-radius:10px;padding:8px}
+  button{cursor:pointer} button:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .zones{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+  .zone{background:#0b1220;border:1px dashed #223; border-radius:12px; padding:8px; min-height:120px}
+  .zone h3{margin:0 0 6px 0;font-size:13px;color:#fff}
+  .list{display:flex;flex-wrap:wrap;gap:6px}
+  .card{background:var(--card);border:1px solid #27324a;border-radius:10px;padding:6px 8px;font-size:12px;display:inline-flex;gap:6px;align-items:center}
+  .badge{font-size:11px;color:#cbd5e1;background:#0b1220;border:1px solid #25304a;border-radius:8px;padding:2px 6px}
+  .muted{color:var(--muted)}
+  .spacer{flex:1}
+  .count{font-variant-numeric:tabular-nums}
+  .danger{border-color:#7f1d1d;color:#fecaca}
+  .success{border-color:#065f46;color:#a7f3d0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .scroll{max-height:220px;overflow:auto}
+  .tiny{font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ポケカ 1人回し（山札サーチ付き）</h1>
+  <div class="muted tiny">行動: ドロー / プライズ / サーチ / 移動（手札↔場↔トラッシュ）</div>
+</header>
+<div class="wrap">
+  <section class="panel">
+    <h2>1) デッキリスト読み込み</h2>
+    <textarea id="deckInput" spellcheck="false">ピカチュウ x4
+ライチュウex x2
+テツノカイナex x2
+モンスターボール x4
+ハイパーボール x4
+ネストボール x4
+博士の研究 x4
+ボスの指令 x2
+基本雷エネルギー x10</textarea>
+    <div class="row">
+      <button id="loadBtn">読み込み</button>
+      <button id="shuffleBtn" disabled>シャッフル</button>
+      <button id="resetBtn" class="danger" disabled>全リセット</button>
+      <div class="spacer"></div>
+      <div class="tiny">山札: <span id="deckCount" class="count">0</span>枚</div>
+    </div>
+    <h2>2) 基本アクション</h2>
+    <div class="row">
+      <button id="draw1Btn" disabled>ドロー 1</button>
+      <div class="row">
+        <input id="drawN" type="number" min="1" value="7" style="width:80px" />
+        <button id="drawNBtn" disabled>ドロー N</button>
+      </div>
+      <button id="prizesBtn" disabled>プライズ 6</button>
+      <button id="mulliganBtn" disabled>マリガン（7引き直し）</button>
+    </div>
+  </section>
+  <section class="panel"><h2>ゾーン</h2><div class="zones"><div class="zone"><h3>手札 <span id="handCount" class="count"></span></h3><div id="hand" class="list"></div></div><div class="zone"><h3>アクティブ <span id="activeCount" class="count"></span></h3><div id="active" class="list"></div></div><div class="zone"><h3>ベンチ <span id="benchCount" class="count"></span></h3><div id="bench" class="list"></div></div><div class="zone"><h3>トラッシュ <span id="discardCount" class="count"></span></h3><div id="discard" class="list scroll"></div></div><div class="zone"><h3>プライズ（伏せ） <span id="prizesCount" class="count"></span></h3><div id="prizes" class="list"></div></div><div class="zone"><h3>公開ゾーン・ログ</h3><div id="log" class="tiny muted scroll" style="min-height:120px"></div></div></div></section>
+  <section class="panel"><h2>山札 & サーチ</h2><div id="deckView" class="list scroll" style="min-height:160px"></div></section>
+</div>
+<script>
+console.log("簡易バージョン：UI省略");
+</script>
+</body>
+</html>
